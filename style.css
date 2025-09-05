@@ -1,0 +1,107 @@
+/*
+ * Modern CSS Yapılandırması
+ * Sitedeki tüm stilleri burada tek bir yerden yönetiyoruz.
+ */
+
+/* CSS Değişkenleri (Vars) - Renkleri ve fontları kolayca değiştirmen için */
+:root {
+    --ana-renk: #2c3e50; /* Koyu gri */
+    --vurgu-renk: #3498db; /* Mavi */
+    --arka-plan-renk: #ecf0f1; /* Açık gri */
+    --kutu-golgesi: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --hover-kutu-golgesi: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Sayfa Geneli Stilleri - Beden (body) ve Temel Ayarlar */
+body {
+    background-color: var(--arka-plan-renk);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ana-renk);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Başlık Stilleri */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--ana-renk);
+}
+
+h2 {
+    color: var(--vurgu-renk);
+    border-bottom: 2px solid #bdc3c7;
+    padding-bottom: 5px;
+    font-size: 1.8rem;
+    text-align: left;
+}
+
+/* İçerik Kutusu Stilleri */
+.content-container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: var(--kutu-golgesi);
+    text-align: left;
+}
+
+/* Navigasyon Butonları */
+.navigation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Buton Stilleri */
+button {
+    background-color: var(--vurgu-renk);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--kutu-golgesi);
+}
+
+button:hover {
+    background-color: #2980b9;
+    box-shadow: var(--hover-kutu-golgesi);
+}
+
+/* Bağlantı (Link) Stilleri */
+a {
+    text-decoration: none;
+    color: var(--vurgu-renk);
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Video Konteyneri - Videoları responsif yapar */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 en boy oranı için */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
